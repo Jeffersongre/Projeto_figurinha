@@ -1,9 +1,10 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
-import { AlertCircle, LoaderCircle, Sparkles } from "lucide-react";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import { CleanupCanvas } from "@/components/CleanupCanvas";
 import { ControlPanel } from "@/components/ControlPanel";
+import { JujuErrorCard } from "@/components/JujuErrorCard";
 import { ProgressBar } from "@/components/ProgressBar";
 import { StickerCanvas } from "@/components/StickerCanvas";
 import { UploadZone } from "@/components/UploadZone";
@@ -180,12 +181,7 @@ export default function HomePage() {
               </div>
             )}
 
-            {error && (
-              <div className="flex gap-3 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-700">
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-                <p className="text-sm">{error}</p>
-              </div>
-            )}
+            {error && <JujuErrorCard message={error} />}
 
             {notice && <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">{notice}</div>}
 
