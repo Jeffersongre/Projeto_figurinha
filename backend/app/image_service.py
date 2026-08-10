@@ -1,13 +1,18 @@
-from __future__ import annotations
-import os
+﻿from __future__ import annotations
+
 import base64
+import os
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
+
 from PIL import Image
 from rembg import remove
-CANVAS_SIZE = 512
+from rembg.session_factory import new_session
 
+CANVAS_SIZE = 512
 MODEL_DIR = Path(__file__).resolve().parent.parent / ".u2net"
+MODEL_NAME = os.environ.get("REMBG_MODEL", "u2netp")
 
 
 def ensure_model_dir() -> None:
@@ -15,13 +20,22 @@ def ensure_model_dir() -> None:
     os.environ.setdefault("U2NET_HOME", str(MODEL_DIR))
 
 
-def remove_background(image_bytes: bytes) -> bytes:
+@lru_cache(maxsize=1)
+def get_rembg_session():
     ensure_model_dir()
-    return remove(image_bytes)
+    return new_session(MODEL_NAME)
+
+
+def remove_background(image_bytes: bytes) -> bytes:
+    return remove(image_bytes, session=get_rembg_session())
+
+
 def image_to_base64(image: Image.Image, image_format: str = "PNG") -> str:
     buffer = BytesIO()
     image.save(buffer, format=image_format)
     return base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+
 def compose_sticker(image: Image.Image, scale: float, offset_x: float, offset_y: float, output_format: str) -> bytes:
     canvas = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
     resized_width = max(1, int(image.width * scale))
@@ -30,6 +44,7 @@ def compose_sticker(image: Image.Image, scale: float, offset_x: float, offset_y:
     position_x = int(CANVAS_SIZE / 2 - resized_width / 2 + offset_x)
     position_y = int(CANVAS_SIZE / 2 - resized_height / 2 + offset_y)
     canvas.alpha_composite(resized, (position_x, position_y))
+
     buffer = BytesIO()
     if output_format == "png":
         canvas.save(buffer, format="PNG")

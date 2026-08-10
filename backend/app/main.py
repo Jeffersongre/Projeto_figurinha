@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from .schemas import ExportRequest, ProcessResponse
 
 MAX_FILE_SIZE = 15 * 1024 * 1024
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+logger = logging.getLogger(__name__)
 
 store = ImageStore()
 
@@ -60,6 +62,7 @@ async def process_image(file: UploadFile = File(...)):
     except UnidentifiedImageError as exc:
         raise HTTPException(status_code=400, detail="Não foi possível ler a imagem enviada.") from exc
     except Exception as exc:
+        logger.exception("Falha ao remover o fundo da imagem")
         raise HTTPException(status_code=500, detail="Falha ao remover o fundo da imagem.") from exc
 
     return ProcessResponse(
