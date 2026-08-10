@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { LoaderCircle, Sparkles } from "lucide-react";
 import { CleanupCanvas } from "@/components/CleanupCanvas";
 import { ControlPanel } from "@/components/ControlPanel";
-import { JujuErrorCard } from "@/components/JujuErrorCard";
+import { LuffyErrorCard } from "@/components/LuffyErrorCard";
 import { ProgressBar } from "@/components/ProgressBar";
 import { StickerCanvas } from "@/components/StickerCanvas";
 import { UploadZone } from "@/components/UploadZone";
@@ -181,7 +181,7 @@ export default function HomePage() {
               </div>
             )}
 
-            {error && <JujuErrorCard message={error} />}
+            {error && <LuffyErrorCard message={error} />}
 
             {notice && <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">{notice}</div>}
 
@@ -245,3 +245,4 @@ export default function HomePage() {
     </main>
   );
 }
+
