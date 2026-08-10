@@ -2,8 +2,8 @@
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sticker Maker",
-  description: "Crie figurinhas para WhatsApp com fundo removido e transparência preservada.",
+  title: "GREGÓRIO",
+  description: "Crie figurinhas para WhatsApp com fundo removido, transparência preservada e ajuste manual.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

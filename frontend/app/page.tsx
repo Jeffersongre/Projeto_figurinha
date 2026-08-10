@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LoaderCircle, Sparkles } from "lucide-react";
 import { CleanupCanvas } from "@/components/CleanupCanvas";
 import { ControlPanel } from "@/components/ControlPanel";
@@ -34,6 +34,31 @@ export default function HomePage() {
   }, [result]);
 
   const activeImageSrc = editedImageSrc || processedImageSrc;
+
+  useEffect(() => {
+    function handleWindowError(event: ErrorEvent) {
+      setError(event.message || "Falha inesperada ao processar a solicitação.");
+    }
+
+    function handleUnhandledRejection(event: PromiseRejectionEvent) {
+      const reason =
+        event.reason instanceof Error
+          ? event.reason.message
+          : typeof event.reason === "string"
+            ? event.reason
+            : "Falha inesperada ao processar a solicitação.";
+
+      setError(reason);
+    }
+
+    window.addEventListener("error", handleWindowError);
+    window.addEventListener("unhandledrejection", handleUnhandledRejection);
+
+    return () => {
+      window.removeEventListener("error", handleWindowError);
+      window.removeEventListener("unhandledrejection", handleUnhandledRejection);
+    };
+  }, []);
 
   async function handleFileSelect(file: File) {
     setError(null);
@@ -153,7 +178,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-medium text-brand-700">
               <Sparkles className="h-4 w-4" />
-              Sticker Maker
+              GREGÓRIO
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
               Crie figurinhas com recorte limpo, ajuste manual e envio fácil.
@@ -180,8 +205,6 @@ export default function HomePage() {
                 <ProgressBar value={progress} label="Removendo fundo e preparando a figurinha" />
               </div>
             )}
-
-            {error && <LuffyErrorCard message={error} />}
 
             {notice && <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">{notice}</div>}
 
@@ -242,6 +265,8 @@ export default function HomePage() {
           </section>
         </div>
       </div>
+
+      {error && <LuffyErrorCard message={error} onClose={() => setError(null)} />}
     </main>
   );
 }
