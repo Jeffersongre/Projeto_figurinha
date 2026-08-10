@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.19
+rembg==2.0.77
+Pillow==12.1.0
+python-dotenv==1.0.1
+onnxruntime==1.28.0
