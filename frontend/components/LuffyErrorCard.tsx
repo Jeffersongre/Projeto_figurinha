@@ -1,4 +1,5 @@
-﻿import { AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
+import luffyImage from "@/assets/luffy-beijo-luffy.webp";
 
 type LuffyErrorCardProps = {
   message: string;
@@ -11,8 +12,10 @@ export function LuffyErrorCard({ message, onClose }: LuffyErrorCardProps) {
       <div className="w-full max-w-5xl overflow-hidden rounded-[36px] border border-rose-200 bg-gradient-to-br from-rose-50 via-white to-purple-50 shadow-2xl">
         <div className="grid gap-8 p-6 md:grid-cols-[420px,1fr] md:p-10">
           <img
-            src="/luffy-beijinho.png"
-            alt="Um beijo da LUFFY"
+            src={luffyImage.src}
+            alt="BEIJO DA LUFFY"
+            width={luffyImage.width}
+            height={luffyImage.height}
             className="h-full min-h-[280px] w-full rounded-[28px] border border-white/70 object-cover shadow-md"
           />
 
